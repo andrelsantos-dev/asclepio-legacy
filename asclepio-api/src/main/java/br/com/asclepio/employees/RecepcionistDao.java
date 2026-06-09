@@ -1,0 +1,7 @@
+package br.com.asclepio.employees;
+
+import org.springframework.data.jpa.repository.JpaRepository;
+
+public interface RecepcionistDao extends JpaRepository<Receptionist, Long>{
+
+}
