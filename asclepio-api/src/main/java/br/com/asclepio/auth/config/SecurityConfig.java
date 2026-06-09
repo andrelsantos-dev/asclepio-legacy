@@ -91,6 +91,8 @@ public class SecurityConfig extends WebSecurityConfigurerAdapter {
         //h2 console to tests
 		antMatchers("/console/**")
         		.permitAll()
+          // Swagger UI endpoints
+        .antMatchers("/v2/api-docs", "/configuration/**", "/swagger-resources/**", "/swagger-ui.html", "/webjars/**").permitAll()
 		 // Disallow everything else.
 	    .anyRequest().authenticated();
         		
