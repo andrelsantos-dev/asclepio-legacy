@@ -198,6 +198,12 @@ Future development efforts are focused on the Asclepio Platform initiative.
 
 ---
 
+## Known Issues
+
+Some UTF-8 characters may display incorrectly in specific UI screens when running the Dockerized environment. This behavior is currently under investigation and does not affect database initialization or core application functionality.
+
+---
+
 ## License
 
 This project is provided for educational, historical, and portfolio purposes.
