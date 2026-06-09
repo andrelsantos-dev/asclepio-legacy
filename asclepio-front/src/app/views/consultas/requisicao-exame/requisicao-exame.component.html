@@ -1,0 +1,58 @@
+<div class="container">
+  <div class="col-sm-10" >
+    <div class="row justify-content-center">
+          <label class="control-label col-sm-2">Exame</label>
+          <ng-select [items]="exame$ | async"
+                bindLabel="descricao"
+                bindValue="id"
+                (change)="onSelectItem($event)"
+                class="col-sm-8"
+                [loading]="exameLoading"
+                [typeahead]="exameInput$" 
+                [(ngModel)]="exameID">
+                <ng-template ng-option-tmp let-item="item">
+                    {{item.codigo}} <br />
+                    <small>{{item.descricao}}</small>
+                </ng-template>
+          </ng-select>
+          <button class="btn btn-success col-sm-2" (click)="onAdicionarNovaEntrada()" >Adicionar</button>
+        </div>
+        <br/><br/>
+
+  <div class="form" [formGroup]="requisicaoForm">
+    <input type="hidden" formControlName="id" >
+    <input type="hidden" formControlName="consulta" >
+    <div formArrayName="itens">
+        <div class="row justify-content-center"
+                *ngFor="let itemCtrl of formItens; let i = index"
+                [formGroupName]="i"
+                style="margin-top: 10px;">
+                <input type="hidden" formControlName="id" >
+                <input type="hidden" formControlName="requisicao_exame" >
+                <input type="hidden" formControlName="exame" >
+
+                <div class="form-group col-10" >
+                  <input type="text" class="form-control col-sm-12" formControlName="exame_nome" readonly>
+                </div>
+
+              <div class="form-group col" >
+                <button
+                    type="button"
+                    class="btn btn-danger"
+                    (click)="onDelete(i)">X</button>
+              </div>
+
+            </div>
+          </div>
+          <div class="row">
+              <div class="col-sm-12">
+                  <button id="salvar-requisicao" type="button" (click)="onSubmit()" class="btn btn-primary pull-right">Salvar</button>
+              </div>
+          </div>
+      </div>
+    </div>
+  <br/><br/>
+  <div class="col-sm-12" >
+    <icl-requisicao-historico></icl-requisicao-historico>
+  </div>
+</div>

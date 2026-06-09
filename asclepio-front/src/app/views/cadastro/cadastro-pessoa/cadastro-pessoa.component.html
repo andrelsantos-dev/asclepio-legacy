@@ -1,0 +1,49 @@
+<div class="container">
+  <div class="col-sm-10" [formGroup]="form">
+    <icl-input-container label="Nome">
+      <input type="text" hidden class="form-control" id="id" formControlName="id">
+      <input type="text" formControlName="nome" class="form-control" id="company" placeholder="Informe o nome">
+    </icl-input-container>
+
+    <icl-input-container label="Email" messagemErro="Um email válido é obrigatório">
+      <input type="email" formControlName="email" class="form-control" id="email" placeholder="email@email.com">
+    </icl-input-container>
+
+    <div class="row">
+      <div class="form-group col-sm-4">
+        <label for="telefoneResidencial">Telefone Residencial</label>
+        <input type="text" class="form-control" formControlName="telefoneCasa" mask="(00) 0000-0000"
+          id="telefoneResidencial" placeholder="(XX) XXXXX-XXXX">
+      </div>
+      <div class="form-group col-sm-4">
+        <label for="telefoneTrabalho">Telefone Trabalho</label>
+        <input type="text" class="form-control" formControlName="telefoneTrabalho" id="telefoneTrabalho"
+          mask="(00) 0000-0000" placeholder="(XX) XXXX-XXXX">
+      </div>
+      <div class="col-sm-4">
+        <icl-input-container label="Telefone Celular">
+          <input type="text" class="form-control" formControlName="telefoneCelular" id="telefoneCelular"
+            mask="(00) 00000-0000" placeholder="(XX) XXXXX-XXXX">
+        </icl-input-container>
+      </div>
+    </div>
+
+    <div class="row">
+      <div class="col-sm-4">
+        <label for="cpf">CPF</label>
+        <input type="text" class="form-control" id="cpf" formControlName="cpf" mask="000.000.000-00"
+          placeholder="XXX.XXX.XXX-XX" [readonly]="isEditar">
+      </div>
+
+      <div class="col-sm-4">
+        <icl-input-date nameField="dataNascimento" [form]="form" label="Data Nascimento" >
+        </icl-input-date>
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label for="observacao">Observações</label>
+      <textarea type="text" formControlName="observacao" class="form-control" rows="4"></textarea>
+    </div>
+  </div>
+</div>

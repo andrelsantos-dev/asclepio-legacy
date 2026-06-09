@@ -1,0 +1,83 @@
+<div class="container">
+    <div class="col-sm-10" >
+      <div class="row justify-content-center">
+            <label class="control-label col-sm-2">Medicamento</label>
+            <ng-select [items]="medicamento$ | async"
+                  bindLabel="nome_fabrica"
+                  bindValue="id"
+                  (change)="onSelectItem($event)"
+                  class="col-sm-8"
+                  [loading]="medicamentoLoading"
+                  [typeahead]="medicamentoInput$" 
+                  [(ngModel)]="idMedicamento">
+                  <ng-template ng-option-tmp let-item="item">
+                      {{item.nome_fabrica}} <br />
+                      <small>{{item.nome_generico}}</small> - <small>{{item.fabricante}}</small>
+                  </ng-template>
+            </ng-select>
+            <button class="btn btn-success col-sm-2" (click)="onAdicionarNovaEntrada()" >Adicionar</button>
+          </div>
+          <br/><br/>
+
+      <div class="row">
+        <div class="form" [formGroup]="prescricaoForm">
+            <input type="hidden" formControlName="id" >
+            <input type="hidden" formControlName="consulta" >
+
+
+
+
+            <div formArrayName="itens">
+              <div class="row" 
+                  *ngFor="let itemCtrl of formItens; let i = index"
+                  [formGroupName]="i"
+                  style="margin-top: 10px;">
+                  <input type="hidden" formControlName="id" >
+                  <input type="hidden" formControlName="prescricao" >
+                  <input type="hidden" formControlName="medicamento" >
+
+                  <div class="form-group col-6" >
+                    <input type="text" class="form-control" formControlName="medicamento_nome" readonly>
+                  </div>
+
+                  <div class="form-group col" >
+                      <input type="text" class="form-control"
+                      placeholder="Unidade"
+                      formControlName="unidade">
+                    </div>
+
+                <div class="form-group col" >
+                    <input type="text" 
+                    class="form-control" 
+                    placeholder="Posologia"
+                    formControlName="posologia">
+                  </div>
+
+              <div class="form-group col" >
+                  <input type="number" class="form-control"
+                  placeholder="Qtd"
+                   formControlName="quantidade">
+                </div>
+
+                <div class="form-group col" >
+                  <button
+                      type="button"
+                      class="btn btn-danger"
+                      (click)="onDelete(i)">X</button>
+                </div>
+
+              </div>
+            </div>
+            <div class="row">
+                <div class="col-sm-12">
+                    <button id="salvar-prescricao" type="button" (click)="onSubmit()" class="btn btn-primary pull-right">Salvar</button>
+                </div>
+            </div>
+        </div>
+      </div>
+    </div>
+    <br/><br/>
+    <div class="col-sm-12" >
+      <icl-prescricao-historico > </icl-prescricao-historico>
+    </div>
+</div>

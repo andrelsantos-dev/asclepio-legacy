@@ -1,0 +1,6 @@
+<div class="form-group"
+     [class.has-error]="invalido()">
+  <label class="control-label required"> {{label}} </label>
+  <ng-content></ng-content>
+  <span class="invalid-feedback d-block" *ngIf="invalido()" >{{erro}}</span>
+</div>

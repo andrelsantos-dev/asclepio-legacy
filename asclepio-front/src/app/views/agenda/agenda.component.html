@@ -1,0 +1,205 @@
+<div class="animated fadeIn">
+  <div class="row">
+    <div class="col-md-10">
+        <div class="card">
+            <div class="card-header">
+              <i class="fa fa-align-justify"></i>Agenda
+            </div>
+            <div class="card-body">
+
+<div [ngSwitch]="modalSwitch">
+    <ng-template #modalContent let-close="close" *ngSwitchCase="'adicionar'" >
+        <div class="modal-header">
+          <h5 class="modal-title">Adicionar Reserva</h5>
+          <button type="button" class="close" (click)="close()">
+            <span aria-hidden="true">&times;</span>
+          </button>
+        </div>
+        <div class="modal-body">
+          <div>
+              <div class="form-group ">
+                  <label >Bloquear Horário</label>
+                  <ui-switch size="small" [(ngModel)]="reservaSelecionada.bloqueio" ></ui-switch>
+              </div>
+              <div class="row" *ngIf="!reservaSelecionada.bloqueio" >
+                  <div class="form-group  col-sm-4">
+                      <label >Data</label>
+                      <input type="text" [ngModel]="reservaSelecionada.data" class="form-control" readonly >
+                  </div>
+
+                  <div class="form-group  col-sm-4">
+                      <label >Início</label>
+                      <input type="text" [ngModel]="reservaSelecionada.inicio" class="form-control"  readonly>
+                  </div>
+
+                  <div class="form-group  col-sm-4">
+                      <label >Fim</label>
+                      <input type="text" [ngModel]="reservaSelecionada.fim" class="form-control"  readonly>
+                  </div>
+              </div>
+
+              <div class="row" *ngIf="reservaSelecionada.bloqueio" >
+                <div class="form-group  col-sm-4">
+                  <label class="label label-default font-weight-bold" >Data</label>
+                  {{reservaSelecionada.data }}
+                </div>
+
+                <div class="form-group  col-sm-2">
+                    <label >Início</label>
+
+                    <ng-select [items]="getHoras()" bindLabel="nome" [virtualScroll]="true" bindValue="id" appendTo="body"
+                              [(ngModel)]="horarioBloqueio.inicio">
+                    </ng-select>
+                </div>
+
+                <div class="form-group  col-sm-2">
+                    <label >Fim</label>
+                    <ng-select  [items]="getHoras()" bindLabel="nome" [virtualScroll]="true" bindValue="id" appendTo="body"
+                    [(ngModel)]="horarioBloqueio.termino">
+                    </ng-select>
+                </div>
+            </div>
+
+              <div class="row" *ngIf="!reservaSelecionada.bloqueio">
+                  <div class="form-group col-sm-10">
+                      <label for="paciente">Paciente</label>
+                      <ng-select 
+                          [items]="pacientes"
+                            bindLabel="nome_exibicao"
+                            [virtualScroll]="true"
+                            bindValue="id"
+                            [(ngModel)]="reservaSelecionada.paciente"></ng-select>
+                  </div>
+              </div>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <div class="btn-group" role="group">
+              <button type="button" (click)="close()" class="btn btn-info">Voltar</button>
+              <button type="button" class="btn btn-success" (click)="adicionar()" >Adicionar</button>
+            </div>
+
+        </div>
+      </ng-template>
+
+
+      <ng-template #modalContent let-close="close" *ngSwitchCase="'exibir'">
+          <div class="modal-header">
+              <h5 class="modal-title">Detalhes do Atendimento</h5>
+              <button type="button" class="close" (click)="close()">
+                <span aria-hidden="true">&times;</span>
+              </button>
+            </div>
+            <div class="modal-body">
+              <div>
+                <div class="form-group " >
+                  <label class="label label-default font-weight-bold"> Médico : </label>
+                  {{reservaSelecionada.medico_nome}}
+                </div>
+
+                <div class="form-group label label-warning" *ngIf="reservaSelecionada.bloqueio" >
+                      <label class="  font-weight-bold " >Bloqueio de Horário</label>
+                  </div>
+                  <div class="row">
+                      <div class="form-group  col-sm-4">
+                          <label class="label label-default font-weight-bold" >Data</label>
+                          {{reservaSelecionada.start | date: 'dd/MM/yyyy' }}
+                      </div>
+    
+                      <div class="form-group  col-sm-3">
+                          <label class="label label-default font-weight-bold" >Início</label>
+                          {{reservaSelecionada.start | date: 'HH:mm' }}
+                      </div>
+    
+                      <div class="form-group  col-sm-3">
+                          <label class="label label-default font-weight-bold">Término</label>
+                          {{reservaSelecionada.end | date: 'HH:mm' }}
+                      </div>
+                  </div>
+    
+                  <div class="row" *ngIf="!reservaSelecionada.bloqueio">
+                      <div class="form-group col-sm-10">
+                          <label class="label label-default font-weight-bold" for="paciente">Paciente: </label>
+                          {{reservaSelecionada.paciente_nome}}
+                      </div>
+                  </div>
+              </div>
+            </div>
+            <div class="modal-footer">
+              <div class="btn-group" role="group">
+                  <button type="button" (click)="close()" class="btn btn-info">Voltar</button>
+                  <button type="button"
+                     (click)="exibirRemoverReserva(reservaSelecionada)"
+                      class="btn btn-danger"
+                      *ngIf="!reservaSelecionada.almoco" >Cancelar Reserva</button>
+                  <button type="button" class="btn btn-success" 
+                          *ngIf="!reservaSelecionada.bloqueio && !reservaSelecionada.almoco && isMedico"
+                          (click)="iniciarAtendimento(reservaSelecionada)" >Iniciar Atendimento</button>
+                </div>
+    
+            </div>
+        </ng-template>
+
+</div>
+
+
+
+
+  
+  <div class="container ml-md-3">
+  <mwl-calendar-header
+  [(view)]="view"
+  [(viewDate)]="viewDate"
+  [locale]="locale"
+  >
+  </mwl-calendar-header>
+  
+  <div [ngSwitch]="view">
+    <mwl-calendar-month-view
+      *ngSwitchCase="'month'"
+      [viewDate]="viewDate"
+      [events]="calendarHelper.events"
+      [locale]="locale"
+      [weekStartsOn]="weekStartsOn"
+      [excludeDays]="excludeDays"
+      (beforeViewRender)="updateCalendarioMonth($event)"
+      (dayClicked)="viewDate = $event.day.date; view = 'day'"
+    >
+    </mwl-calendar-month-view>
+    <mwl-calendar-week-view
+      *ngSwitchCase="'week'"
+      [viewDate]="viewDate"
+      [events]="calendarHelper.events"
+      [locale]="locale"
+      [weekStartsOn]="weekStartsOn"
+      [excludeDays]="excludeDays"
+      [refresh]="refresh"
+      (dayHeaderClicked)="viewDate = $event.day.date; view = 'day'"
+      (hourSegmentClicked)="addEvent( $event.date )"
+      (beforeViewRender)="updateCalendarEvents($event)"
+      (eventClicked)="exibirReserva($event.event)"
+      [dayStartHour]="9"
+      [dayEndHour]="17"
+      [hourSegments]="1"
+    >
+    </mwl-calendar-week-view>
+    <mwl-calendar-day-view
+      *ngSwitchCase="'day'"
+      [viewDate]="viewDate"
+      [events]="calendarHelper.events"
+      [refresh]="refresh"
+      [locale]="locale"
+      [dayStartHour]="9"
+      [dayEndHour]="17"
+      [hourSegments]="1"
+      (eventClicked)="exibirReserva($event.event)"
+    (hourSegmentClicked)="addEvent( $event.date )"
+    (beforeViewRender)="updateCalendarEvents($event)"
+    >
+    </mwl-calendar-day-view>
+  </div>
+  
+  </div>
+
+  </div>
+  </div>

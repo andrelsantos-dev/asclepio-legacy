@@ -1,0 +1,5 @@
+td.wrap_text
+{
+    width:11em;
+    word-wrap:break-word;
+}

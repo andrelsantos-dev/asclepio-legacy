@@ -1,0 +1,31 @@
+<div class="container">
+    <div class="col-sm-10"  [formGroup]="consultaForm" >
+        <input type="hidden" formControlName="id"> 
+        <div class="form-group">
+            <label for="tratamento_dois_anos">Motivo de sua consulta</label>
+            <textarea type="text" class="form-control"
+                        formControlName="sintomas"
+                     rows="4"></textarea>
+        </div>
+
+        <div class="form-group">
+            <label for="motivo_consulta">Sintomas Apresentados</label>
+            <textarea type="text" class="form-control"
+                    formControlName="motivo_consulta"
+                     rows="4"></textarea>
+        </div>
+
+        <div class="form-group">
+            <label for="consideracoes_gerais">Considerações gerais</label>
+            <textarea type="text" class="form-control"
+                     formControlName="consideracoes_gerais" id="consideracoes_gerais"
+                     rows="4"></textarea>
+        </div>
+
+        <div class="row">
+            <div class="col-sm-12">
+                <button id="salvar-consulta" type="button" (click)="onSubmit()" class="btn btn-primary pull-right">Salvar</button>
+            </div>
+        </div>
+    </div>
+</div>

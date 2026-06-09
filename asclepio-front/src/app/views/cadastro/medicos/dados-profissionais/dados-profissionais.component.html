@@ -1,0 +1,32 @@
+<div class="container">
+  <div class="col-sm-10" [formGroup]="form">
+    
+    <icl-input-container label="Ocupação">
+      <ng-select 
+               [items]="getOcupacoes()"
+                bindLabel="nome"
+                [virtualScroll]="true"
+                bindValue="id"
+                appendTo="body"
+                formControlName="ocupacao">
+      </ng-select>
+    </icl-input-container>
+
+    <div class="row">
+      <div class="col-sm-8">
+        <icl-input-container label="Conselho">
+          <ng-select [items]="getConselhos()" bindLabel="nome" [virtualScroll]="true" bindValue="id" appendTo="body"
+            formControlName="conselho"></ng-select>
+        </icl-input-container>
+      </div>
+      <div class="col-sm-4">
+        <icl-input-container label="Registro">
+          <input type="text" formControlName="registro" class="form-control">
+        </icl-input-container>
+      </div>
+    </div>
+
+
+
+  </div>
+</div>

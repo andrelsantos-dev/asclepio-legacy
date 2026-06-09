@@ -1,0 +1,16 @@
+<div class="col-md-12 mb-4">
+    <!-- Nav tabs -->
+    <form [formGroup]="form"  (ngSubmit)="onSubmit()" >
+      <tabset>
+        <tab>
+          <ng-template tabHeading><i class="icon-calculator"></i> Dados Basicos</ng-template>
+              <icl-cadastro-pessoa [formParent]="this.form" [isEditar]="isEditar"></icl-cadastro-pessoa>
+        </tab>
+        <tab>
+          <ng-template tabHeading><i class="icon-basket-loaded"></i> Endereco</ng-template>
+          <icl-cadastro-endereco [formParent]="this.form" ></icl-cadastro-endereco>
+        </tab>
+      </tabset>
+      <button class="btn btn-primary" type="submit" [disabled]="form.invalid" >Salvar</button>
+  </form>
+  </div>

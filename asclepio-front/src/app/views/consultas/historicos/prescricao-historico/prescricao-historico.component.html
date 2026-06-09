@@ -1,0 +1,101 @@
+<ng-template #modalContent let-close="close"  >
+  <div >
+    <div class="modal-header">
+        <h5 class="modal-title">Prescrição Médica</h5>
+        <button type="button" class="close" (click)="close()">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-body" id="print-section">
+          <div class="form-group">
+            <label class="control-label">Médico:</label>
+              {{prescricaoSelecionada.medico_nome}}
+          </div>
+          <div class="form-group">
+              <label class="control-label">Paciente:</label>
+              {{prescricaoSelecionada.paciente_nome}}
+            </div>
+            <div class="form-group">
+              <label class="control-label">Data:</label>
+              {{prescricaoSelecionada.data_criacao | date : 'dd/MM/yyyy HH:mm '}}
+            </div>
+          <div class="table-responsive">
+              <table class="table table-striped">
+                    <thead>
+                      <tr class="d-flex">
+                        <th class="col-5">Medicamento</th>
+                        <th class="col-2">Unidade</th>
+                        <th class="col-3">Posologia</th>
+                        <th class="col-2">Quantidade</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr class="d-flex" *ngFor="let item of prescricaoSelecionada.itens">
+                          <td class="col-5" >{{item.medicamento_nome}}</td>
+                          <td class="col-2">{{item.unidade}}</td>
+                          <td class="col-3">{{item.posologia}}</td>
+                          <td class="col-2">{{item.quantidade}}</td>
+                      </tr>
+                    </tbody>
+                </table>
+              </div>  
+      </div>
+      <div class="modal-footer">
+        <div class="btn-group" role="group">
+            <button printSectionId="print-section" 
+                    class="btn btn-success"
+                    printTitle="Prescrição Médica"
+                    [printStyle]="{label : {'font-weight' : 'bold' }}"
+                    ngxPrint>Imprimir</button> 
+            <button type="button" (click)="close()" class="btn btn-info">Voltar</button>
+          </div>
+      </div>
+    </div>
+  </ng-template>
+  <div class="animated fadeIn" *ngIf="!isExibirHistorico() && exibirTextoSemDados">
+    <div class="row">
+      <div class="col-sm-10">
+          <div class="card">
+              <div class="card-header">
+                <i class="fa fa-align-justify"></i>Historico de Prescrições
+              </div>
+              <div class="card-body">
+                Sem Historico para ser exibido
+              </div>
+          </div>
+      </div>
+    </div>
+  </div>
+<div class="animated fadeIn" *ngIf="isExibirHistorico()">
+  <div class="row">
+    <div class="col-sm-10">
+        <div class="card">
+            <div class="card-header">
+              <i class="fa fa-align-justify"></i>Historico de Prescrições
+            </div>
+            <div class="card-body">
+              <div class="table-responsive">
+              <table class="table table-striped">
+                    <thead>
+                      <tr class="d-flex">
+                        <th class="col-6">Médico</th>
+                        <th class="col-3">Data</th>
+                        <th class="col-3"></th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr class="d-flex" *ngFor="let prescricao of prescricoes">
+                          <td class="col-6" >{{prescricao.medico_nome}}</td>
+                          <td class="col-3">{{prescricao.data_criacao | date: 'dd/MM/yyyy'}}</td>
+                          <td class="col-3">
+                              <button class="btn btn-outline" type="button" (click)="exibirDados(prescricao)"><i class="fa fa-tv"></i>Exibir</button>                            
+                          </td>
+                      </tr>
+                    </tbody>
+                </table>
+              </div>  
+            </div>
+        </div>
+    </div>
+  </div>
+</div>

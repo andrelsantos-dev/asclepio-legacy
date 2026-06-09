@@ -1,0 +1,45 @@
+<div class="animated fadeIn">
+    <div class="row">
+      <div class="col-md-10">
+          <div class="card">
+              <div class="card-header">
+                <i class="fa fa-align-justify"></i>Cadastrar Paciente
+              </div>
+              <div class="card-body">
+                <button class="btn btn-success" (click)="adicionarPaciente()" >Novo</button>
+                <div class="table-responsive">
+                  <table class="table table-striped">
+                      <thead>
+                        <tr>
+                          <th>Nome</th>
+                          <th>CPF</th>
+                          <th>Data Nascimento</th>
+                          <th>Telefone</th>
+                          <th></th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        <tr *ngFor="let paciente of pacientes">
+                            <td class="wrap_text">{{paciente.nome}}</td>
+                            <td>{{paciente.cpf}}</td>
+                            <td>{{paciente.dataNascimento}}</td>
+                            <td>{{paciente.telefoneCelular}}</td>
+                            <td>
+                                <button type="submit" class="btn btn-primary" (click)="editarPaciente(paciente)" >
+                                      <i class="fa fa-save d-lg-none" aria-label="Editar Paciente"></i>
+                                      <span class="d-none d-lg-block">Editar</span>
+                                </button>
+
+                                <icl-botao-remover (sim)="removerPaciente(paciente)" titulo="Remoção" texto="Deseja realmente excluir o registro ?">
+
+                                </icl-botao-remover>
+                            </td>
+                        </tr>
+                      </tbody>
+                  </table>
+                </div>
+              </div>
+          </div>
+      </div>
+    </div>
+  </div>

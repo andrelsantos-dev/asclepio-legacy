@@ -1,0 +1,22 @@
+<ng-template #modalContent let-close="close"  >
+  <div >
+    <div class="modal-header">
+        <h5 class="modal-title">{{titulo}}</h5>
+        <button type="button" class="close" (click)="close()">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-body" >
+           {{texto}}
+      </div>
+
+      <div class="modal-footer">
+          <button type="button" class="btn btn-danger" (click)="onSim()">Sim</button>
+          <button type="button" class="btn btn-primary" (click)="onNao()">Não</button>
+        </div>`
+    </div>
+  </ng-template>
+
+  <button type="submit" class="btn btn-danger" (click)="exibirModal()" >
+    <i class="fa fa-remove d-lg-none" aria-label="Remover"></i>
+    <span class="d-none d-lg-block">Remover</span>

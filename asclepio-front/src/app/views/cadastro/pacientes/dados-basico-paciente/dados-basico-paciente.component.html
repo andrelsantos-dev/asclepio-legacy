@@ -1,0 +1,19 @@
+<div class="container" style="height: 300px;" >
+    <div class="col-sm-10" [formGroup]="form">
+  
+      <div class="row">
+
+          <div class="form-group col-sm-8">
+              <label for="convenio">Convênio Médico</label>
+              <input type="text" formControlName="convenio" class="form-control" >
+          </div>
+
+          <div class="col-sm-4">
+                <icl-input-date nameField="validade_convenio"
+                 [form]="form"
+                 obrigatorio="false"
+                 label="Data Expiração Convênio" ></icl-input-date>
+          </div>
+    </div>
+  </div>
+</div>

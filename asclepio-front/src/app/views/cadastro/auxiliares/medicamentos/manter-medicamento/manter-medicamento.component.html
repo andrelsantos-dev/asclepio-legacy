@@ -1,0 +1,61 @@
+<div class="animated fadeIn">
+  <div class="row">
+    <div class="col-md-10">
+        <div class="card">
+            <div class="card-header">
+              <i class="fa fa-align-justify"></i>Cadastrar Paciente
+            </div>
+            <div class="card-body">
+              <button class="btn btn-success" (click)="adicionar()" >Novo</button>
+              <div class="row justify-content-center">
+                <div class="col-12 col-md-10 col-lg-8">
+                    <form class="card card-sm">
+                        <div class="row no-gutters align-items-center">
+                            <div class="col">
+                                <input 
+                                  class="form-control form-control-lg form-control-borderless"
+                                   type="search"
+                                   [(ngModel)]="parametro"
+                                   name="parametro"
+                                   placeholder="Buscar por nome de Fábrica ou Genérico">
+                            </div>
+                            <div class="col-auto">
+                                <button class="btn btn-lg btn-success"
+                                      type="button"
+                                      (click)="buscar()">Buscar</button>
+                            </div>
+                          </div>
+                      </form>
+                  </div>
+                </div>
+                <div class="table-responsive">
+                <table class="table table-striped">
+                    <thead>
+                      <tr>
+                        <th>Id</th>
+                        <th>Nome Generico</th>
+                        <th>Nome Fábrica</th>
+                        <th>Fabricante</th>
+                        <th></th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr *ngFor="let t of medicamentos">
+                          <td>{{t.id}}</td>
+                          <td class="wrap_text">{{t.nome_generico}}</td>
+                          <td>{{t.nome_fabrica}}</td>
+                          <td class="wrap_text">{{t.fabricante}}</td>
+                          <td>
+                            <button class="btn btn-primary" (click)="editar(t.id)" >Editar</button>
+                            <icl-botao-remover (sim)="remover(t.id)" ></icl-botao-remover>
+                          </td>
+                      </tr>
+                    </tbody>
+                </table>
+                <pagination [totalItems]="totalItems" [maxSize]="maxSize" [(ngModel)]="paginaAtual" (pageChanged)="pageChanged($event)"></pagination>
+              </div>
+            </div>
+        </div>
+    </div>
+  </div>
+</div>

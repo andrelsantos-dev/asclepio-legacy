@@ -1,0 +1,23 @@
+<div class="col-md-12 mb-4">
+  <!-- Nav tabs -->
+  <div   >
+    <tabset>
+      <tab>
+        <ng-template tabHeading><i class="icon-list"></i> Anamnese</ng-template>
+        <icl-anamnese [isHistorico]="true" ></icl-anamnese>
+      </tab>
+      <tab>
+        <ng-template tabHeading><i class="icon-list"></i> Consultas</ng-template>
+          Tabela de consultas
+      </tab>
+      <tab>
+        <ng-template tabHeading><i class="icon-list"></i> Prescricoes</ng-template>
+        <icl-prescricao-historico [exibirTextoSemDados] = "true" ></icl-prescricao-historico>
+      </tab>
+      <tab>
+        <ng-template tabHeading><i class="icon-list"></i> Requisições de Exames</ng-template>
+          <icl-requisicao-historico  [exibirTextoSemDados] = "true" ></icl-requisicao-historico>
+      </tab>
+    </tabset>
+  </div>
+</div>

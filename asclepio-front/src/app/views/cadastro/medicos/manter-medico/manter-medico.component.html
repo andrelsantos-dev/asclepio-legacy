@@ -1,0 +1,42 @@
+<div class="animated fadeIn">
+  <div class="row">
+    <div class="col-md-10">
+        <div class="card">
+            <div class="card-header">
+              <i class="fa fa-align-justify"></i>Manter Médicos
+            </div>
+            <div class="card-body">
+              <button class="btn btn-success" (click)="adicionarMedico()" >Novo</button>
+              <div class="table-responsive">
+                <table class="table table-striped">
+                    <thead>
+                      <tr>
+                        <th>Registro</th>
+                        <th>Nome</th>
+                        <th>Especialidade</th>
+                        <th>Telefone</th>
+                        <th></th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr *ngFor="let medico of medicos">
+                          <td>{{medico.registro}}</td>
+                          <td><a (click)="exibirAgenda(medico)" > {{medico.nome}}</a></td>
+                          <td class="wrap_text">{{medico.ocupacaoNome}}</td>
+                          <td>{{medico.telefoneCelular}}</td>
+                          <td>
+                              <button type="submit" class="btn btn-primary" (click)="editarMedico(medico)" >
+                                    <i class="fa fa-save d-lg-none" aria-label="Editar medico"></i>
+                                    <span class="d-none d-lg-block">Editar</span>
+                              </button>
+                              <icl-botao-remover (sim)="removerMedico(medico)" ></icl-botao-remover>
+                          </td>
+                      </tr>
+                    </tbody>
+                </table>
+              </div>
+            </div>
+        </div>
+    </div>
+  </div>
+</div>

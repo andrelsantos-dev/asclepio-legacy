@@ -1,0 +1,15 @@
+.form-control-borderless {
+    border: none;
+}
+
+.form-control-borderless:hover, .form-control-borderless:active, .form-control-borderless:focus {
+    border: none;
+    outline: none;
+    box-shadow: none;
+}
+
+td.wrap_text
+{
+    width:11em;
+    word-wrap:break-word;
+}

@@ -1,0 +1,31 @@
+<div class="animated fadeIn">
+  <div class="row">
+    <div class="col-md-10">
+        <div class="card">
+            <div class="card-header">
+              <i class="fa fa-align-justify"></i>Médicos
+            </div>
+            <div class="card-body">
+                <table class="table table-striped">
+                    <thead>
+                      <tr>
+                        <th>Registro</th>
+                        <th>Nome</th>
+                        <th>Especialidade</th>
+                        <th>Telefone</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr *ngFor="let medico of medicos">
+                          <td>{{medico.registro}}</td>
+                          <td><a (click)="exibirAgenda(medico)" > {{medico.nome}}</a></td>
+                          <td>{{medico.ocupacaoNome}}</td>
+                          <td>{{medico.telefoneCelular}}</td>
+                      </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+  </div>
+</div>

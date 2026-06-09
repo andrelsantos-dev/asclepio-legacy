@@ -1,0 +1,19 @@
+a{
+    text-decoration: underline !important;
+}
+
+a:link, a:visited {
+    color: #777 !important;
+  }
+
+  /* mouse over link blue */
+   a:hover {
+    color: #0CF !important;
+    cursor: pointer !important;
+   }
+
+ td.wrap_text
+{
+    width:11em;
+    word-wrap:break-word;
+}

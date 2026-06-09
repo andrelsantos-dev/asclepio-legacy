@@ -1,0 +1,205 @@
+<div class="container">
+    <div class="col-sm-10" [formGroup]="anamneseForm" >
+        <input type="text" hidden class="form-control" id="id" formControlName="id" >
+        <input type="text" hidden class="form-control" id="medico" formControlName="medico" >
+        <input type="text" hidden class="form-control" id="paciente" formControlName="paciente" >
+        <div class="form-group">
+            <label for="tratamento_dois_anos">Quais os tratamentos médicos realizados nos últimos 2 anos?</label>
+            <textarea type="text" class="form-control"
+                    id="tratamento_dois_anos" formControlName="tratamento_dois_anos" rows="4"></textarea>
+        </div>
+
+        <div class="form-group">
+            <label for="medicamentos">No momento, encontra-se tomando algum tipo de medicamento? Quais?</label>
+            <textarea type="text" class="form-control"
+                    id="medicamentos" formControlName="medicamentos" rows="4"></textarea>
+        </div>
+
+        <div class="form-group">
+            <label for="observacao">Fica doente com frequência?</label>
+            <div class="col-md-9 col-form-label">
+                <div class="form-check form-check-inline mr-1" id="doente_frequente">
+                    <input class="form-check-input" type="radio" name="doente_frequente"
+                             formControlName="doente_frequente" value="true">
+                    <label class="form-check-label" for="inlineRadio1">Sim</label>
+                </div>
+                <div class="form-check form-check-inline mr-1">
+                    <input class="form-check-input" type="radio" name="doente_frequente"
+                             formControlName="doente_frequente" value="false">
+                    <label class="form-check-label" for="inlineRadio2">Não</label>
+                </div>
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label for="alergias">Tem algum tipo de alergia?</label>
+            <textarea type="text" class="form-control"
+            id="alergias" formControlName="alergias" rows="4"></textarea>
+        </div>
+
+        <div class="form-group">
+            <label for="problemas_cardiacos">Algum problema cardíaco?</label>
+            <textarea type="text" class="form-control"
+            id="problemas_cardiacos" formControlName="problemas_cardiacos" rows="4"></textarea>
+        </div>
+
+        <div class="form-group">
+            <label for="observacao">Usa Marca-passo?</label>
+            <div class="col-md-9 col-form-label">
+                <div class="form-check form-check-inline mr-1" >
+                    <input class="form-check-input" type="radio" name="marcapasso" formControlName="marcapasso" value="true">
+                    <label class="form-check-label" >Sim</label>
+                </div>
+                <div class="form-check form-check-inline mr-1">
+                    <input class="form-check-input" type="radio" name="marcapasso" formControlName="marcapasso" value="false">
+                    <label class="form-check-label" >Não</label>
+                </div>
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label for="observacao">Pressão Arterial</label>
+            <div class="col-md-9 col-form-label">
+                <div class="form-check form-check-inline mr-1" id="pressao">
+                    <input class="form-check-input" type="radio" name="pressao"
+                            formControlName="pressao" value="ALTA">
+                    <label class="form-check-label" for="inlineRadio1">Alta</label>
+                </div>
+                <div class="form-check form-check-inline mr-1">
+                    <input class="form-check-input" type="radio" name="pressao" 
+                            formControlName="pressao" value="NORMAL">
+                    <label class="form-check-label" for="inlineRadio2">Normal</label>
+                </div>
+                <div class="form-check form-check-inline mr-1">
+                    <input class="form-check-input" type="radio" name="pressao" 
+                            formControlName="pressao" value="BAIXA">
+                    <label class="form-check-label" for="inlineRadio2">Baixa</label>
+                </div>
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label for="quadro_hemorragico">Já teve algum quadro hemorrágico?</label>
+            <textarea type="text" class="form-control"
+            id="quadro_hemorragico" formControlName="quadro_hemorragico" rows="4"></textarea>
+        </div>
+
+        <div class="form-group">
+            <label for="disfuncao_hormonal">Tem conhecimento de ser portador de alguma disfunção hormonal?</label>
+            <textarea type="text" class="form-control"
+                id="disfuncao_hormonal" formControlName="disfuncao_hormonal" rows="4"></textarea>
+        </div>
+
+        <div class="form-group">
+            <label for="doenca_congenita">Alguma doença congênita?</label>
+            <textarea type="text" class="form-control"
+                    id="doenca_congenita" formControlName="doenca_congenita" rows="4"></textarea>
+        </div>
+
+        <div class="form-group">
+            <label for="observacao">Já teve Convulsões?</label>
+            <div class="col-md-9 col-form-label">
+                <div class="form-check form-check-inline mr-1" >
+                    <input class="form-check-input" type="radio" name="convulsoes" formControlName="convulsoes" value="true">
+                    <label class="form-check-label" >Sim</label>
+                </div>
+                <div class="form-check form-check-inline mr-1">
+                    <input class="form-check-input" type="radio" name="convulsoes" formControlName="convulsoes" value="false">
+                    <label class="form-check-label" >Não</label>
+                </div>
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label for="hepatite">Já teve algum tipo de Hepatite? Qual?</label>
+            <textarea type="text" class="form-control"
+                id="hepatite" formControlName="hepatite" rows="4"></textarea>
+        </div>
+
+        <div class="form-group">
+                <label for="observacao">Tem dores de cabeça frequente?</label>
+                <div class="col-md-9 col-form-label">
+                    <div class="form-check form-check-inline mr-1" >
+                        <input class="form-check-input" type="radio" name="dor_cabeca_frequente"
+                                formControlName="dor_cabeca_frequente" value="SIM">
+                        <label class="form-check-label" >Sim</label>
+                    </div>
+                    <div class="form-check form-check-inline mr-1">
+                        <input class="form-check-input" type="radio" name="dor_cabeca_frequente" 
+                                formControlName="dor_cabeca_frequente" value="NAO">
+                        <label class="form-check-label" >Não</label>
+                    </div>
+                    <div class="form-check form-check-inline mr-1">
+                        <input class="form-check-input" type="radio" name="dor_cabeca_frequente" 
+                                formControlName="dor_cabeca_frequente" value="AS_VEZES">
+                        <label class="form-check-label" >As Vezes</label>
+                    </div>
+                </div>
+            </div>
+
+        <div class="form-group">
+            <label for="observacao">Faz uso mesmo que esporadicamente de cigarros, charutos etc?</label>
+            <div class="col-md-9 col-form-label">
+                <div class="form-check form-check-inline mr-1" >
+                    <input class="form-check-input" type="radio" name="cigarros" formControlName="cigarros" value="true">
+                    <label class="form-check-label" >Sim</label>
+                </div>
+                <div class="form-check form-check-inline mr-1">
+                    <input class="form-check-input" type="radio" name="cigarros" formControlName="cigarros" value="false">
+                    <label class="form-check-label" >Não</label>
+                </div>
+            </div>
+        </div>    
+
+        <div class="form-group">
+            <label for="alguma_droga">Faz uso, mesmo que esporádico, de algum tipo de droga?</label>
+            <textarea type="text" class="form-control"
+                    id="alguma_droga" formControlName="alguma_droga" rows="4"></textarea>
+        </div>
+
+        <div class="form-group">
+            <label for="herpes">Já teve algum tipo de Herpes?</label>
+            <textarea type="text" class="form-control"
+                    id="herpes" formControlName="herpes" rows="4"></textarea>
+        </div>
+
+        <div class="form-group">
+            <label for="observacao">Sofre de Diabetes</label>
+            <div class="col-md-9 col-form-label">
+                <div class="form-check form-check-inline mr-1" id="diabetes">
+                    <input class="form-check-input" type="radio" name="diabetes" formControlName="diabetes" value="true">
+                    <label class="form-check-label" for="inlineRadio1">Sim</label>
+                </div>
+                <div class="form-check form-check-inline mr-1">
+                    <input class="form-check-input" type="radio" name="diabetes" formControlName="diabetes" value="false">
+                    <label class="form-check-label" for="inlineRadio2">Não</label>
+                </div>
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label for="febre_reumatica">Sofre de febre reumática?</label>
+            <textarea type="text" class="form-control"
+                id="febre_reumatica" formControlName="febre_reumatica" rows="4"></textarea>
+        </div>
+
+        <div class="form-group">
+            <label for="asma">Já teve ou tem asma?</label>
+            <textarea type="text" class="form-control"
+                    id="asma" formControlName="asma" rows="4"></textarea>
+        </div>
+
+        <div class="form-group">
+            <label for="cancer">Já teve algum tipo de câncer? Explique</label>
+            <textarea type="text" class="form-control"
+                id="cancer" formControlName="cancer" rows="4"></textarea>
+        </div>
+        <div class="row" *ngIf="!isHistorico">
+            <div class="col-sm-12">
+                <button id="read-more" type="button" (click)="onSubmit()" class="btn btn-primary pull-right">Salvar</button>
+            </div>
+        </div>
+    </div>
+
+
+</div>
