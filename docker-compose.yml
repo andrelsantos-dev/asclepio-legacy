@@ -29,6 +29,26 @@ services:
     networks:
       - asclepio-network
 
+  asclepio-api:
+    build: ./asclepio-api
+    container_name: asclepio-api
+    ports:
+      - "8080:8080"
+    environment:
+      - PORT=8080
+      - DB_HOST=asclepio-db
+      - DB_NAME=esculapio
+      - DB_USER=root
+      - DB_PASSWORD=root
+      - JWT_SECRET=asclepio-legacy-development-key
+      - SPRING_JPA_HIBERNATE_DDL_AUTO=validate
+      
+    depends_on:
+      asclepio-db:
+        condition: service_healthy
+    networks:
+      - asclepio-network
+
 volumes:
   mysql_data:
 
