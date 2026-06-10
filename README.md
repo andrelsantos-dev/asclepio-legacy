@@ -176,6 +176,67 @@ The dissertation documents:
 
 ---
 
+## Running Locally
+
+### Prerequisites
+
+* Docker
+* Docker Compose
+
+### Start the Environment
+
+```bash
+docker compose up --build
+```
+
+### Available Services
+
+| Service               | URL                                   |
+| --------------------- | ------------------------------------- |
+| Frontend              | http://localhost:4200                 |
+| Backend API           | http://localhost:8080                 |
+| OpenAPI Documentation | http://localhost:8080/swagger-ui.html |
+
+---
+
+## Demo Credentials
+
+The repository includes a default administrator account for demonstration purposes.
+
+| Profile       | Username | Password    |
+| ------------- | -------- | ----------- |
+| Administrator | admin    | Clinica2019 |
+
+These credentials are intended exclusively for local evaluation of the historical project.
+
+---
+
+## API Documentation
+
+The backend exposes an OpenAPI/Swagger interface for API exploration and testing.
+
+After starting the environment, the documentation is available at:
+
+```text
+http://localhost:8080/swagger-ui.html
+```
+
+---
+
+## Known Limitations
+
+As this repository preserves the original 2019 implementation, some functional and usability limitations have been intentionally preserved.
+
+Examples include:
+
+* Inconsistent client-side validation in some workflows.
+* Legacy date picker constraints on specific forms.
+* Limited error feedback in certain frontend interactions.
+
+These behaviors are documented as part of the historical implementation and have not been modified to preserve the original project characteristics.
+
+---
+
 ## Historical Context
 
 Asclepio Legacy represents the original implementation developed in 2019.
@@ -188,19 +249,13 @@ A modern architectural evolution of the solution is being developed separately u
 
 ## Project Status
 
-**Status:** Archived Historical Project
+**Status:** Maintained Historical Project
 
-This repository is preserved as a historical reference.
+This repository is maintained as a historical reference and portfolio artifact.
 
-No new features are planned.
+No major feature development is planned.
 
-Future development efforts are focused on the Asclepio Platform initiative.
-
----
-
-## Known Issues
-
-Some UTF-8 characters may display incorrectly in specific UI screens when running the Dockerized environment. This behavior is currently under investigation and does not affect database initialization or core application functionality.
+Future architectural evolution is being explored separately through the Asclepio Platform initiative.
 
 ---
 
