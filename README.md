@@ -249,13 +249,21 @@ A modern architectural evolution of the solution is being developed separately u
 
 ## Project Status
 
-**Status:** Maintained Historical Project
+**Status: Archived — No longer maintained.**
 
-This repository is maintained as a historical reference and portfolio artifact.
+Asclepio Legacy is preserved as a historical reference and portfolio project documenting the original implementation developed in 2019.
 
-No major feature development is planned.
+No further development, dependency updates, bug fixes, or security patches are planned for this repository.
 
-Future architectural evolution is being explored separately through the Asclepio Platform initiative.
+The project uses legacy technologies, including Angular 7, and contains dependencies with known security vulnerabilities identified during a dependency audit in December 2026.
+
+**Security Notice:**
+- Dependencies have not been updated to address the identified vulnerabilities.
+- The application is not recommended for production use.
+- Running the application is intended only for historical study and local evaluation in an isolated environment.
+- Users should review dependencies and security implications before attempting to execute the project.
+
+The architectural evolution of this solution is being developed separately under the Asclepio Platform initiative.
 
 ---
 
